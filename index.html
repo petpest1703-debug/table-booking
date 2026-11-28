@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จองโต๊ะ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e6;--fg:#12162a;--card:#fff;--line:#d9cfb8;--mut:#6b6556;--gold:#b88a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1122;--fg:#f1e9d4;--card:#141d36;--line:#2a3558;--mut:#a9a48f;--gold:#d4a843}}
+:root[data-theme="dark"]{--bg:#0a1122;--fg:#f1e9d4;--card:#141d36;--line:#2a3558;--mut:#a9a48f;--gold:#d4a843}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Sarabun,"Noto Sans Thai",system-ui,sans-serif;padding:14px;max-width:1100px;margin-inline:auto}
+h1{margin:4px 0;font-size:24px;color:var(--gold)}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cnt{font-size:15px;color:var(--mut)}.cnt b{color:var(--fg)}
+#msg{display:none;margin:8px 0;padding:8px 12px;border-radius:8px;background:#7a2b2b;color:#fff;font-size:14px}
+.wrap{container-type:inline-size;margin-top:10px}
+#plan{position:relative;aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:linear-gradient(#080e20,#14223f)}
+.t{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.55cqw;color:#12162a;border:0;padding:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.t:hover:not(.bk){transform:scale(1.12);z-index:2}
+.t.c{border-radius:50%}.t.r{border-radius:1.2cqw;color:#fff}
+.sofa{background:#f7e7c4;outline:.2cqw dashed #12162a;outline-offset:-.3cqw}
+.n{background:#d4a843}.p{background:#cd7f6e}.v{background:#966c28}.l{background:#1e7a6a}
+.bk{filter:grayscale(1);opacity:.35;cursor:not-allowed}
+.bk::after{content:"จอง";position:absolute;font-size:1.1cqw;bottom:8%;color:#fff;background:#000a;padding:0 .4cqw;border-radius:4px}
+.st{position:absolute;background:#eee2c4;color:#12162a;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:2.6cqw}
+.bar{position:absolute;background:#a0b2d4;border-radius:2.8cqw;color:#12162a;font-weight:700;font-size:1.3cqw;display:flex;align-items:center;justify-content:center}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0;font-size:14px;color:var(--mut)}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+#ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#ov.on{display:flex}
+.box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(380px,100%)}
+.box h2{margin:0 0 10px;font-size:20px;color:var(--gold)}
+label{display:block;font-size:14px;margin:8px 0 3px}
+input,textarea{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+.row{display:flex;gap:8px;margin-top:14px}
+button.b{flex:1;padding:10px;border-radius:8px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:#12162a}
+button.b.g{background:transparent;border:1px solid var(--line);color:var(--fg)}
+#err{color:#d86a6a;font-size:14px;min-height:18px;margin-top:6px}
+.ok{text-align:center;font-size:15px}.ok big{display:block;font-size:30px;color:var(--gold);margin:6px 0;letter-spacing:2px}
+#adm{display:none;margin-top:14px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+td button{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top"><h1>จองโต๊ะ</h1><div class="cnt">ว่าง <b id="free">-</b> · จองแล้ว <b id="bkd">0</b></div></div>
+<div id="msg"></div>
+<div class="wrap"><div id="plan"></div></div>
+<div class="lg"><span><i style="background:#f7e7c4"></i>โซฟา</span><span><i style="background:#d4a843"></i>โต๊ะปกติ</span><span><i style="background:#cd7f6e"></i>โต๊ะ ส.</span><span><i style="background:#966c28"></i>VIP ชั้นลอย</span><span><i style="background:#1e7a6a"></i>ชั้น 2</span><span>แตะโต๊ะที่ว่างเพื่อจอง</span></div>
+<div id="adm"><h2 style="color:var(--gold);font-size:18px">รายการจอง (เฉพาะแอดมิน)</h2><div class="tb"><table><thead><tr><th>โต๊ะ</th><th>ชื่อ</th><th>เบอร์</th><th>คน</th><th>หมายเหตุ</th><th>รหัส</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div id="ov"><div class="box" id="box"></div></div>
+<script>
+const T=[];
+const add=(id,label,k,x,y,w,h)=>T.push({id,label,k,x,y,w,h});
+[[1,931,230],[2,259,230],[7,259,335],[6,437,335],[5,614,335],[4,773,335],[3,931,335],[11,259,441],[10,437,441],[9,614,441],[8,773,441]].forEach(a=>add('n'+a[0],''+a[0],'sofa c',a[1],a[2],84,84));
+[259,437,614,773,931,1090,1268,1427,1585].forEach((x,i)=>add('n'+(20-i),''+(20-i),'n c',x,546,84,84));
+[259,402,544,692,841,990,1138,1287,1435,1583].forEach((x,i)=>add('n'+(30-i),''+(30-i),'n c',x,683,84,84));
+[125,230,335,441].forEach((y,r)=>[1585,1427,1268,1090].forEach((x,i)=>{const n=4*r+i+1;add('p'+n,'ส.'+n,'p c',x,y,84,84)}));
+add('p17','ส.17','p c',931,441,84,84);
+[289,500,711,922,1133,1344,1555].forEach((x,i)=>add('v'+(7-i),'VIP '+(7-i),'v r',x,822,144,88));
+[302,550,798,1046,1294,1542].forEach((x,i)=>add('b'+(6-i),'บ.'+(6-i),'l r',x,951,169,88));
+const pct=(v,d)=>(v/d*100).toFixed(3)+'%';
+const plan=document.getElementById('plan');
+plan.insertAdjacentHTML('beforeend','<div class="st" style="left:'+pct(302,1920)+';top:'+pct(60,1080)+';width:'+pct(587,1920)+';height:'+pct(99,1080)+'">STAGE</div><div class="st" style="left:'+pct(421,1920)+';top:'+pct(159,1080)+';width:'+pct(349,1920)+';height:'+pct(59,1080)+'"></div><div class="bar" style="left:'+pct(53,1920)+';top:'+pct(189,1080)+';width:'+pct(110,1920)+';height:'+pct(565,1080)+'">บาร์น้ำ</div>');
+T.forEach(t=>{const b=document.createElement('button');b.className='t '+t.k;b.id='t-'+t.id;b.textContent=t.label;
+b.style.cssText='left:'+pct(t.x-t.w/2,1920)+';top:'+pct(t.y-t.h/2,1080)+';width:'+pct(t.w,1920)+';height:'+pct(t.h,1080);
+b.onclick=()=>open(t);plan.appendChild(b)});
+let db=null,admin=false,booked={},det={};
+const $=id=>document.getElementById(id),ov=$('ov'),box=$('box');
+function msg(s){const m=$('msg');m.textContent=s;m.style.display='block'}
+function render(){let n=0;T.forEach(t=>{const e=$('t-'+t.id),b=!!booked[t.id];e.classList.toggle('bk',b);if(b)n++;e.title=b&&admin&&det[t.id]?det[t.id].name:''});
+$('bkd').textContent=n;$('free').textContent=T.length-n;
+$('adm').style.display=admin?'block':'none';const body=$('rows');body.textContent='';
+if(admin)Object.keys(det).sort().forEach(id=>{const d=det[id],tr=document.createElement('tr');
+[d.label,d.name,d.phone,d.guests,d.note||'',d.code].forEach(v=>{const td=document.createElement('td');td.textContent=v==null?'':v;tr.appendChild(td)});
+const td=document.createElement('td'),bt=document.createElement('button');bt.textContent='ยกเลิก';bt.onclick=()=>cancel(id);td.appendChild(bt);tr.appendChild(td);body.appendChild(tr)})}
+function open(t){if(!db){msg('ยังเชื่อมต่อระบบจองไม่ได้ ตอนนี้ดูผังได้อย่างเดียว');return}
+if(booked[t.id]){if(admin&&det[t.id]&&confirm('ยกเลิกการจองโต๊ะ '+t.label+' ของ '+det[t.id].name+' ?'))cancel(t.id);return}
+box.innerHTML='<h2></h2><label>ชื่อ</label><input id="f1" maxlength="60"><label>เบอร์โทร</label><input id="f2" inputmode="tel" maxlength="20"><label>จำนวนคน</label><input id="f3" type="number" min="1" max="30" value="2"><label>หมายเหตุ (ถ้ามี)</label><textarea id="f4" rows="2" maxlength="200"></textarea><div id="err"></div><div class="row"><button class="b g" id="x">ปิด</button><button class="b" id="ok">ยืนยันจอง</button></div>';
+box.querySelector('h2').textContent='จองโต๊ะ '+t.label;ov.classList.add('on');
+$('x').onclick=()=>ov.classList.remove('on');$('ok').onclick=()=>submit(t)}
+async function submit(t){const f={name:$('f1').value.trim(),phone:$('f2').value.trim(),guests:+$('f3').value,note:$('f4').value.trim()};
+if(!f.name||f.phone.replace(/\D/g,'').length<9||!(f.guests>=1)){$('err').textContent='กรุณากรอกชื่อ เบอร์โทร และจำนวนคนให้ครบ';return}
+$('ok').disabled=true;$('err').textContent='';
+try{const ref=db.doc('tables/'+t.id),a=await ref.acquire({holder:'u'+Math.random(),ttlMs:8000});
+if(!a.acquired){$('err').textContent='มีคนกำลังจองโต๊ะนี้ ลองใหม่อีกครั้ง';$('ok').disabled=false;return}
+const s=await ref.get();if(s.exists&&s.data().booked){$('err').textContent='โต๊ะนี้ถูกจองไปแล้ว';$('ok').disabled=false;return}
+const code=Math.random().toString(36).slice(2,7).toUpperCase();
+await ref.set({booked:true,at:Date.now()});
+await db.doc('bookings/'+t.id).set({...f,label:t.label,code,at:Date.now()});
+box.innerHTML='<div class="ok"><h2></h2>จองสำเร็จ รหัสการจองของคุณ<big></big>แสดงรหัสนี้ที่ร้านเมื่อมาถึง</div><div class="row"><button class="b" id="x">ปิด</button></div>';
+box.querySelector('h2').textContent='โต๊ะ '+t.label;box.querySelector('big').textContent=code;$('x').onclick=()=>ov.classList.remove('on')}
+catch(e){$('err').textContent='จองไม่สำเร็จ ลองใหม่อีกครั้ง';const o=$('ok');if(o)o.disabled=false}}
+async function cancel(id){try{await db.doc('bookings/'+id).delete();await db.doc('tables/'+id).delete()}catch(e){msg('ยกเลิกไม่สำเร็จ')}}
+ov.onclick=e=>{if(e.target===ov)ov.classList.remove('on')};
+(async()=>{render();
+try{const u=await claude.use('user');admin=!!(u&&await u.canEdit())}catch(e){}
+try{db=await claude.use('db')}catch(e){}
+if(!db){msg('ยังเชื่อมต่อระบบจองไม่ได้ ตอนนี้ดูผังได้อย่างเดียว');return}
+const to=setTimeout(()=>msg('ยังโหลดสถานะโต๊ะไม่ได้ กรุณารอสักครู่'),10000);
+db.collection('tables').onSnapshot(s=>{clearTimeout(to);booked={};s.docs.forEach(d=>{const v=d.data();if(v&&v.booked)booked[d.id]=1});render()},()=>msg('โหลดสถานะโต๊ะไม่สำเร็จ'));
+if(admin)db.collection('bookings').onSnapshot(s=>{det={};s.docs.forEach(d=>det[d.id]=d.data());render()},()=>{})})();
+</script>
+</body>
+</html>

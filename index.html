@@ -14,10 +14,11 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Sarabun,"Noto Sans Thai",system-ui,sans-serif;padding:14px;max-width:1100px;margin-inline:auto}
 h1{margin:4px 0;font-size:24px;color:var(--gold)}
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top,.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar2{justify-content:flex-start;margin:6px 0}
 .cnt{font-size:15px;color:var(--mut)}.cnt b{color:var(--fg)}
 #msg{display:none;margin:8px 0;padding:8px 12px;border-radius:8px;background:#7a2b2b;color:#fff;font-size:14px}
-.wrap{container-type:inline-size;margin-top:10px}
+.wrap{container-type:inline-size;margin-top:8px}
 #plan{position:relative;aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:linear-gradient(#080e20,#14223f)}
 .t{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.55cqw;color:#12162a;border:0;padding:0;cursor:pointer;font-family:inherit;transition:transform .15s}
 .t:hover:not(.bk){transform:scale(1.12);z-index:2}
@@ -25,6 +26,7 @@ h1{margin:4px 0;font-size:24px;color:var(--gold)}
 .sofa{background:#f7e7c4;outline:.2cqw dashed #12162a;outline-offset:-.3cqw}
 .n{background:#d4a843}.p{background:#cd7f6e}.v{background:#966c28}.l{background:#1e7a6a}
 .bk{filter:grayscale(1);opacity:.35;cursor:not-allowed}
+.adm .bk{cursor:pointer;opacity:.55}
 .bk::after{content:"จอง";position:absolute;font-size:1.1cqw;bottom:8%;color:#fff;background:#000a;padding:0 .4cqw;border-radius:4px}
 .st{position:absolute;background:#eee2c4;color:#12162a;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:2.6cqw}
 .bar{position:absolute;background:#a0b2d4;border-radius:2.8cqw;color:#12162a;font-weight:700;font-size:1.3cqw;display:flex;align-items:center;justify-content:center}
@@ -32,31 +34,39 @@ h1{margin:4px 0;font-size:24px;color:var(--gold)}
 .lg i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px}
 #ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 #ov.on{display:flex}
-.box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(380px,100%)}
-.box h2{margin:0 0 10px;font-size:20px;color:var(--gold)}
+.box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(400px,100%);max-height:92vh;overflow:auto}
+.box h2{margin:0 0 8px;font-size:20px;color:var(--gold)}
 label{display:block;font-size:14px;margin:8px 0 3px}
-input,textarea{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+input,textarea,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
 .row{display:flex;gap:8px;margin-top:14px}
-button.b{flex:1;padding:10px;border-radius:8px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:#12162a}
-button.b.g{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.b{flex:1;padding:10px;border-radius:8px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:#12162a}
+.b.g{background:transparent;border:1px solid var(--line);color:var(--fg);flex:none;padding:8px 14px}
+.row .b.g{flex:1}
+.b.d{background:#a33;color:#fff}
 #err{color:#d86a6a;font-size:14px;min-height:18px;margin-top:6px}
-.ok{text-align:center;font-size:15px}.ok big{display:block;font-size:30px;color:var(--gold);margin:6px 0;letter-spacing:2px}
 #adm{display:none;margin-top:14px}
-.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
-td button{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+td button{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font:inherit}
+td .pd{background:#1e7a6a;color:#fff;border:0}td .np{background:#a33;color:#fff;border:0}
+textarea.rp{height:260px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="top"><h1>จองโต๊ะ</h1><div class="cnt">ว่าง <b id="free">-</b> · จองแล้ว <b id="bkd">0</b></div></div>
+<div class="bar2"><button class="b g" id="rf">รีเฟรช</button><button class="b g" id="ad">แอดมิน</button></div>
 <div id="msg"></div>
 <div class="wrap"><div id="plan"></div></div>
-<div class="lg"><span><i style="background:#f7e7c4"></i>โซฟา</span><span><i style="background:#d4a843"></i>โต๊ะปกติ</span><span><i style="background:#cd7f6e"></i>โต๊ะ ส.</span><span><i style="background:#966c28"></i>VIP ชั้นลอย</span><span><i style="background:#1e7a6a"></i>ชั้น 2</span><span>แตะโต๊ะที่ว่างเพื่อจอง</span></div>
-<div id="adm"><h2 style="color:var(--gold);font-size:18px">รายการจอง (เฉพาะแอดมิน)</h2><div class="tb"><table><thead><tr><th>โต๊ะ</th><th>ชื่อ</th><th>เบอร์</th><th>คน</th><th>หมายเหตุ</th><th>รหัส</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="lg"><span><i style="background:#f7e7c4"></i>โซฟา 499</span><span><i style="background:#966c28"></i>VIP ชั้นลอย 499</span><span><i style="background:#d4a843"></i>โต๊ะปกติ 399</span><span><i style="background:#cd7f6e"></i>โต๊ะ ส. 399</span><span><i style="background:#1e7a6a"></i>ชั้น 2 399</span></div>
+<div id="adm">
+<div class="bar2"><input id="q" placeholder="ค้นหาชื่อหรือเบอร์" style="max-width:260px"><button class="b g" id="rp">รายงานข้อความ</button></div>
+<div class="tb"><table><thead><tr><th>โต๊ะ</th><th>ชื่อ</th><th>เบอร์</th><th>คน</th><th>ราคา</th><th>สถานะ</th><th>หมายเหตุ</th><th>ผู้บันทึก</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
 <div id="ov"><div class="box" id="box"></div></div>
 <script>
-const T=[];
-const add=(id,label,k,x,y,w,h)=>T.push({id,label,k,x,y,w,h});
+const U='https://iierdxejwmczlwqfyvcd.supabase.co/rest/v1/rpc/',K='sb_publishable_mo3u77s6kyeEVky1EGzZWQ_mhkYLTl1';
+async function rpc(fn,a){const r=await fetch(U+fn,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(a||{})});if(!r.ok)throw new Error((await r.text()).slice(0,200));return r.json()}
+const T=[],add=(id,label,k,x,y,w,h)=>T.push({id,label,k,x,y,w,h});
 [[1,931,230],[2,259,230],[7,259,335],[6,437,335],[5,614,335],[4,773,335],[3,931,335],[11,259,441],[10,437,441],[9,614,441],[8,773,441]].forEach(a=>add('n'+a[0],''+a[0],'sofa c',a[1],a[2],84,84));
 [259,437,614,773,931,1090,1268,1427,1585].forEach((x,i)=>add('n'+(20-i),''+(20-i),'n c',x,546,84,84));
 [259,402,544,692,841,990,1138,1287,1435,1583].forEach((x,i)=>add('n'+(30-i),''+(30-i),'n c',x,683,84,84));
@@ -64,47 +74,66 @@ const add=(id,label,k,x,y,w,h)=>T.push({id,label,k,x,y,w,h});
 add('p17','ส.17','p c',931,441,84,84);
 [289,500,711,922,1133,1344,1555].forEach((x,i)=>add('v'+(7-i),'VIP '+(7-i),'v r',x,822,144,88));
 [302,550,798,1046,1294,1542].forEach((x,i)=>add('b'+(6-i),'บ.'+(6-i),'l r',x,951,169,88));
+const price=id=>/^v\d+$|^n([1-9]|1[01])$/.test(id)?499:399;
+const $=id=>document.getElementById(id),ov=$('ov'),box=$('box'),plan=$('plan');
 const pct=(v,d)=>(v/d*100).toFixed(3)+'%';
-const plan=document.getElementById('plan');
 plan.insertAdjacentHTML('beforeend','<div class="st" style="left:'+pct(302,1920)+';top:'+pct(60,1080)+';width:'+pct(587,1920)+';height:'+pct(99,1080)+'">STAGE</div><div class="st" style="left:'+pct(421,1920)+';top:'+pct(159,1080)+';width:'+pct(349,1920)+';height:'+pct(59,1080)+'"></div><div class="bar" style="left:'+pct(53,1920)+';top:'+pct(189,1080)+';width:'+pct(110,1920)+';height:'+pct(565,1080)+'">บาร์น้ำ</div>');
 T.forEach(t=>{const b=document.createElement('button');b.className='t '+t.k;b.id='t-'+t.id;b.textContent=t.label;
 b.style.cssText='left:'+pct(t.x-t.w/2,1920)+';top:'+pct(t.y-t.h/2,1080)+';width:'+pct(t.w,1920)+';height:'+pct(t.h,1080);
-b.onclick=()=>open(t);plan.appendChild(b)});
-let db=null,admin=false,booked={},det={};
-const $=id=>document.getElementById(id),ov=$('ov'),box=$('box');
-function msg(s){const m=$('msg');m.textContent=s;m.style.display='block'}
-function render(){let n=0;T.forEach(t=>{const e=$('t-'+t.id),b=!!booked[t.id];e.classList.toggle('bk',b);if(b)n++;e.title=b&&admin&&det[t.id]?det[t.id].name:''});
+b.onclick=()=>pick(t);plan.appendChild(b)});
+let booked={},rows=[],PW=null;
+const rowOf=id=>rows.find(r=>r.table_id===id);
+function msg(s){const m=$('msg');m.textContent=s;m.style.display=s?'block':'none'}
+const close=()=>ov.classList.remove('on');
+function show(html){box.innerHTML=html;ov.classList.add('on')}
+ov.onclick=e=>{if(e.target===ov)close()};
+async function load(){try{const a=await rpc('get_booked');booked={};a.forEach(x=>booked[x.tid]=1);
+if(PW){try{rows=await rpc('admin_list',{p_pass:PW})}catch(e){PW=null;rows=[];msg('รหัสแอดมินไม่ถูกต้องแล้ว กรุณาเข้าสู่ระบบใหม่')}}
+render();if(PW||!$('msg').textContent.startsWith('รหัส'))msg('')}catch(e){msg('โหลดข้อมูลไม่สำเร็จ ลองกดรีเฟรช')}}
+function render(){let n=0;T.forEach(t=>{const e=$('t-'+t.id),b=!!booked[t.id];e.classList.toggle('bk',b);if(b)n++;const r=PW&&rowOf(t.id);e.title=r?r.customer_name:''});
 $('bkd').textContent=n;$('free').textContent=T.length-n;
-$('adm').style.display=admin?'block':'none';const body=$('rows');body.textContent='';
-if(admin)Object.keys(det).sort().forEach(id=>{const d=det[id],tr=document.createElement('tr');
-[d.label,d.name,d.phone,d.guests,d.note||'',d.code].forEach(v=>{const td=document.createElement('td');td.textContent=v==null?'':v;tr.appendChild(td)});
-const td=document.createElement('td'),bt=document.createElement('button');bt.textContent='ยกเลิก';bt.onclick=()=>cancel(id);td.appendChild(bt);tr.appendChild(td);body.appendChild(tr)})}
-function open(t){if(!db){msg('ยังเชื่อมต่อระบบจองไม่ได้ ตอนนี้ดูผังได้อย่างเดียว');return}
-if(booked[t.id]){if(admin&&det[t.id]&&confirm('ยกเลิกการจองโต๊ะ '+t.label+' ของ '+det[t.id].name+' ?'))cancel(t.id);return}
-box.innerHTML='<h2></h2><label>ชื่อ</label><input id="f1" maxlength="60"><label>เบอร์โทร</label><input id="f2" inputmode="tel" maxlength="20"><label>จำนวนคน</label><input id="f3" type="number" min="1" max="30" value="2"><label>หมายเหตุ (ถ้ามี)</label><textarea id="f4" rows="2" maxlength="200"></textarea><div id="err"></div><div class="row"><button class="b g" id="x">ปิด</button><button class="b" id="ok">ยืนยันจอง</button></div>';
-box.querySelector('h2').textContent='จองโต๊ะ '+t.label;ov.classList.add('on');
-$('x').onclick=()=>ov.classList.remove('on');$('ok').onclick=()=>submit(t)}
-async function submit(t){const f={name:$('f1').value.trim(),phone:$('f2').value.trim(),guests:+$('f3').value,note:$('f4').value.trim()};
-if(!f.name||f.phone.replace(/\D/g,'').length<9||!(f.guests>=1)){$('err').textContent='กรุณากรอกชื่อ เบอร์โทร และจำนวนคนให้ครบ';return}
-$('ok').disabled=true;$('err').textContent='';
-try{const ref=db.doc('tables/'+t.id),a=await ref.acquire({holder:'u'+Math.random(),ttlMs:8000});
-if(!a.acquired){$('err').textContent='มีคนกำลังจองโต๊ะนี้ ลองใหม่อีกครั้ง';$('ok').disabled=false;return}
-const s=await ref.get();if(s.exists&&s.data().booked){$('err').textContent='โต๊ะนี้ถูกจองไปแล้ว';$('ok').disabled=false;return}
-const code=Math.random().toString(36).slice(2,7).toUpperCase();
-await ref.set({booked:true,at:Date.now()});
-await db.doc('bookings/'+t.id).set({...f,label:t.label,code,at:Date.now()});
-box.innerHTML='<div class="ok"><h2></h2>จองสำเร็จ รหัสการจองของคุณ<big></big>แสดงรหัสนี้ที่ร้านเมื่อมาถึง</div><div class="row"><button class="b" id="x">ปิด</button></div>';
-box.querySelector('h2').textContent='โต๊ะ '+t.label;box.querySelector('big').textContent=code;$('x').onclick=()=>ov.classList.remove('on')}
-catch(e){$('err').textContent='จองไม่สำเร็จ ลองใหม่อีกครั้ง';const o=$('ok');if(o)o.disabled=false}}
-async function cancel(id){try{await db.doc('bookings/'+id).delete();await db.doc('tables/'+id).delete()}catch(e){msg('ยกเลิกไม่สำเร็จ')}}
-ov.onclick=e=>{if(e.target===ov)ov.classList.remove('on')};
-(async()=>{render();
-try{const u=await claude.use('user');admin=!!(u&&await u.canEdit())}catch(e){}
-try{db=await claude.use('db')}catch(e){}
-if(!db){msg('ยังเชื่อมต่อระบบจองไม่ได้ ตอนนี้ดูผังได้อย่างเดียว');return}
-const to=setTimeout(()=>msg('ยังโหลดสถานะโต๊ะไม่ได้ กรุณารอสักครู่'),10000);
-db.collection('tables').onSnapshot(s=>{clearTimeout(to);booked={};s.docs.forEach(d=>{const v=d.data();if(v&&v.booked)booked[d.id]=1});render()},()=>msg('โหลดสถานะโต๊ะไม่สำเร็จ'));
-if(admin)db.collection('bookings').onSnapshot(s=>{det={};s.docs.forEach(d=>det[d.id]=d.data());render()},()=>{})})();
+document.body.classList.toggle('adm',!!PW);$('adm').style.display=PW?'block':'none';$('ad').textContent=PW?'ออกจากแอดมิน':'แอดมิน';
+const body=$('rows');body.textContent='';if(!PW)return;const q=$('q').value.trim().toLowerCase();
+rows.filter(r=>!q||(r.customer_name+r.phone).toLowerCase().includes(q)).forEach(r=>{const tr=document.createElement('tr');
+[r.label,r.customer_name,r.phone,r.guests,r.price].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+let td=document.createElement('td'),b=document.createElement('button');b.textContent=r.paid?'จ่ายแล้ว':'ยังไม่จ่าย';b.className=r.paid?'pd':'np';b.onclick=()=>setPaid(r);td.appendChild(b);tr.appendChild(td);
+[r.note||'',r.recorded_by||''].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+td=document.createElement('td');b=document.createElement('button');b.textContent='แก้ไข';b.onclick=()=>edit(r);td.appendChild(b);tr.appendChild(td);body.appendChild(tr)})}
+function pick(t){if(booked[t.id]){const r=PW&&rowOf(t.id);if(r)edit(r);return}
+let by='';try{by=localStorage.getItem('by')||''}catch(e){}
+show('<h2></h2><label>ชื่อลูกค้า</label><input id="f1" maxlength="80"><label>เบอร์โทร</label><input id="f2" inputmode="tel" maxlength="20"><label>จำนวนคน</label><input id="f3" type="number" min="1" max="30" value="2"><label>สถานะการจ่าย</label><select id="f6"><option value="0">ยังไม่จ่าย</option><option value="1">จ่ายแล้ว</option></select><label>หมายเหตุ (ถ้ามี)</label><textarea id="f4" rows="2" maxlength="300"></textarea><label>ชื่อพนักงานที่บันทึก</label><input id="f5" maxlength="60"><div id="err"></div><div class="row"><button class="b g" id="x">ปิด</button><button class="b" id="ok">ยืนยันจอง</button></div>');
+box.querySelector('h2').textContent='จองโต๊ะ '+t.label+' · '+price(t.id)+' บาท';$('f5').value=by;$('x').onclick=close;
+$('ok').onclick=async()=>{const a={p_table_id:t.id,p_name:$('f1').value.trim(),p_phone:$('f2').value.trim(),p_guests:+$('f3').value,p_paid:$('f6').value==='1',p_note:$('f4').value.trim(),p_by:$('f5').value.trim()};
+if(!a.p_name||a.p_phone.replace(/\D/g,'').length<9||!(a.p_guests>=1)){$('err').textContent='กรุณากรอกชื่อ เบอร์โทร และจำนวนคนให้ครบ';return}
+$('ok').disabled=true;try{localStorage.setItem('by',a.p_by)}catch(e){}
+try{const r=await rpc('book_table',a);if(r==='ok'){close();msg('')}else $('err').textContent=r==='taken'?'โต๊ะนี้ถูกจองไปแล้ว':'ข้อมูลไม่ถูกต้อง';}catch(e){$('err').textContent='จองไม่สำเร็จ ลองใหม่อีกครั้ง'}
+$('ok').disabled=false;load()}}
+function edit(r){const free=T.filter(t=>!booked[t.id]||t.id===r.table_id);
+show('<h2></h2><label>ชื่อลูกค้า</label><input id="g1" maxlength="80"><label>เบอร์โทร</label><input id="g2" maxlength="20"><label>จำนวนคน</label><input id="g3" type="number" min="1" max="30"><label>ย้ายไปโต๊ะ</label><select id="g7"></select><label>สถานะการจ่าย</label><select id="g6"><option value="0">ยังไม่จ่าย</option><option value="1">จ่ายแล้ว</option></select><label>หมายเหตุ</label><textarea id="g4" rows="2" maxlength="300"></textarea><label>ผู้บันทึก</label><input id="g5" maxlength="60"><div id="err"></div><div class="row"><button class="b g" id="x">ปิด</button><button class="b" id="ok">บันทึก</button></div><div class="row"><button class="b d" id="dl">ยกเลิกการจองนี้</button></div>');
+box.querySelector('h2').textContent='แก้ไขโต๊ะ '+r.label;
+free.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.label+' ('+price(t.id)+')';$('g7').appendChild(o)});
+$('g1').value=r.customer_name;$('g2').value=r.phone;$('g3').value=r.guests;$('g7').value=r.table_id;$('g6').value=r.paid?'1':'0';$('g4').value=r.note||'';$('g5').value=r.recorded_by||'';
+$('x').onclick=close;
+$('ok').onclick=async()=>{$('ok').disabled=true;try{const s=await rpc('admin_update',{p_pass:PW,p_table_id:r.table_id,p_new_table_id:$('g7').value,p_name:$('g1').value.trim(),p_phone:$('g2').value.trim(),p_guests:+$('g3').value,p_paid:$('g6').value==='1',p_note:$('g4').value.trim(),p_by:$('g5').value.trim()});
+if(s==='ok'){close()}else $('err').textContent=s==='taken'?'โต๊ะปลายทางถูกจองแล้ว':'ข้อมูลไม่ถูกต้อง'}catch(e){$('err').textContent='บันทึกไม่สำเร็จ'}$('ok').disabled=false;load()};
+$('dl').onclick=async()=>{if(!confirm('ยกเลิกการจองโต๊ะ '+r.label+' ของ '+r.customer_name+' ?'))return;try{await rpc('admin_cancel',{p_pass:PW,p_table_id:r.table_id});close()}catch(e){$('err').textContent='ยกเลิกไม่สำเร็จ'}load()}}
+async function setPaid(r){try{await rpc('admin_set_paid',{p_pass:PW,p_table_id:r.table_id,p_paid:!r.paid})}catch(e){msg('เปลี่ยนสถานะไม่สำเร็จ')}load()}
+function report(){const G=[['โซฟา',/^n([1-9]|1[01])$/],['โต๊ะปกติ',/^n/],['โต๊ะ ส.',/^p/],['VIP ชั้นลอย',/^v/],['ชั้น 2',/^b/]],used={};
+let tot=0,got=0,L=['สรุปการจองโต๊ะ '+new Date().toLocaleString('th-TH'),'จองแล้ว '+rows.length+' / '+T.length+' โต๊ะ',''];
+G.forEach(g=>{const it=T.filter(t=>!used[t.id]&&g[1].test(t.id)&&rowOf(t.id));it.forEach(t=>used[t.id]=1);if(!it.length)return;L.push(g[0]+' ('+it.length+')');
+it.forEach(t=>{const r=rowOf(t.id);tot+=r.price;if(r.paid)got+=r.price;L.push('• '+r.label+' '+r.customer_name+' ('+r.guests+' คน) '+(r.paid?'จ่ายแล้ว':'ยังไม่จ่าย'))});L.push('')});
+const np=rows.filter(r=>!r.paid);if(np.length){L.push('ยังไม่จ่าย ('+np.length+')');np.forEach(r=>L.push('• '+r.label+' '+r.customer_name+' '+r.phone+' '+r.price+' บาท'));L.push('')}
+L.push('ยอดรวม '+tot+' บาท','รับแล้ว '+got+' บาท','ค้างชำระ '+(tot-got)+' บาท');
+show('<h2>รายงานข้อความ</h2><textarea class="rp" id="rt" readonly></textarea><div id="err"></div><div class="row"><button class="b g" id="x">ปิด</button><button class="b" id="cp">คัดลอก</button></div>');
+$('rt').value=L.join('\n');$('x').onclick=close;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('rt').value);$('err').style.color='#4caf7a';$('err').textContent='คัดลอกแล้ว'}catch(e){$('rt').select();document.execCommand('copy');$('err').textContent='เลือกข้อความแล้ว กดคัดลอกในเครื่องได้เลย'}}}
+$('ad').onclick=()=>{if(PW){PW=null;rows=[];render();return}
+show('<h2>เข้าสู่ระบบแอดมิน</h2><label>รหัสแอดมิน</label><input id="pw" type="password" autocomplete="off"><div id="err"></div><div class="row"><button class="b g" id="x">ปิด</button><button class="b" id="ok">เข้าสู่ระบบ</button></div>');
+$('x').onclick=close;$('pw').focus();
+const go=async()=>{const p=$('pw').value;if(!p)return;$('ok').disabled=true;try{if(await rpc('admin_check',{p_pass:p})){PW=p;close();msg('');await load()}else $('err').textContent='รหัสไม่ถูกต้อง'}catch(e){$('err').textContent='เชื่อมต่อไม่สำเร็จ ลองใหม่'}$('ok').disabled=false};
+$('ok').onclick=go;$('pw').onkeydown=e=>{if(e.key==='Enter')go()}};
+$('rf').onclick=load;$('q').oninput=render;$('rp').onclick=report;
+render();load();setInterval(()=>{if(!ov.classList.contains('on'))load()},20000);
 </script>
 </body>
 </html>
